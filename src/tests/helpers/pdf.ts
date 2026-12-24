@@ -16,6 +16,7 @@ interface Parts {
 export function fakePdf(parts: Parts = {}) {
   const drawn: number[] = [];
   const cancel = vi.fn();
+  const cleanup = vi.fn();
   const pdf = {
     numPages: parts.pages ?? 3,
     fingerprints: ['fake'],
@@ -34,7 +35,8 @@ export function fakePdf(parts: Parts = {}) {
         drawn.push(number);
         return { promise: Promise.resolve(), cancel };
       },
+      cleanup,
     })),
   };
-  return Object.assign(pdf as unknown as Pdf, { drawn, cancel });
+  return Object.assign(pdf as unknown as Pdf, { drawn, cancel, cleanup });
 }

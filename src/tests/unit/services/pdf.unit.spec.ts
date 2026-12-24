@@ -48,6 +48,7 @@ it('draws a page as wide as asked', async () => {
   await drawPage(pdf, 2, canvas, { width: 1190, signal: new AbortController().signal });
   expect([canvas.width, canvas.height]).toEqual([1190, 1684]);
   expect(pdf.drawn).toEqual([2]);
+  expect(pdf.cleanup).toHaveBeenCalledTimes(1);
 });
 
 it('stops a drawing nobody needs any more', async () => {
@@ -70,6 +71,7 @@ it('stops a drawing nobody needs any more', async () => {
   await Promise.resolve();
   drawing.abort();
   await expect(drawn).rejects.toThrow('cancelled');
+  expect(pdf.cleanup).toHaveBeenCalledTimes(1);
   await expect(drawPage(pdf, 1, canvas, { width: 1, signal: drawing.signal })).rejects.toThrow();
 });
 

@@ -85,6 +85,8 @@ export async function drawPage(
     await drawing.promise;
   } finally {
     signal.removeEventListener('abort', stop);
+    // The pictures of a page seen once would stay in memory as long as the document.
+    page.cleanup();
   }
 }
 
