@@ -10,6 +10,7 @@ vi.mock('pdfjs-dist/legacy/build/pdf.mjs', () => import('@tests/helpers/pdfjs'))
 const print = vi.fn();
 const revoke = vi.fn();
 let blob: Blob | null;
+let format: string | undefined;
 let wrapper: VueWrapper;
 
 beforeEach(() => {
@@ -20,7 +21,10 @@ beforeEach(() => {
   URL.createObjectURL = () => 'blob:page';
   URL.revokeObjectURL = revoke;
   HTMLImageElement.prototype.decode = async () => {};
-  HTMLCanvasElement.prototype.toBlob = (done) => done(blob);
+  HTMLCanvasElement.prototype.toBlob = (done, type) => {
+    format = type;
+    done(blob);
+  };
 });
 afterEach(() => wrapper.unmount());
 
@@ -46,6 +50,7 @@ it('prints the chosen pages and keeps them until the end', async () => {
   expect(ready.value).toBe(0);
   expect(await printed).toBe(true);
   expect(pdf.drawn).toEqual([2, 3]);
+  expect(format).toBe('image/jpeg');
   expect(print).toHaveBeenCalledTimes(1);
   expect(ready.value).toBeNull();
   expect(sheets()).toHaveLength(1);

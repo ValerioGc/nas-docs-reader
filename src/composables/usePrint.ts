@@ -4,6 +4,8 @@ import { drawPage, type Pdf } from '@/services/pdf';
 /** Dots per inch of a printed page, against the 72 points of a PDF. */
 const DPI = 150;
 const POINTS = 72;
+/** Quality of the pictures. On a scan, the lossless ones weigh seven times as much. */
+const QUALITY = 0.92;
 
 /** Prints some pages as pictures, since no browser prints a document shown by a page. */
 export function usePrint(pdf: Pdf) {
@@ -34,7 +36,9 @@ export function usePrint(pdf: Pdf) {
     const canvas = document.createElement('canvas');
     const width = (page.getViewport({ scale: 1 }).width * DPI) / POINTS;
     await drawPage(pdf, number, canvas, { width, print: true, signal });
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve));
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/jpeg', QUALITY),
+    );
     // Frees the memory of the page at once, instead of with the next collection.
     canvas.width = 0;
     signal.throwIfAborted();
