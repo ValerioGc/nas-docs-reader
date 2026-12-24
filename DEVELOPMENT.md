@@ -14,7 +14,7 @@ The FE tests are in `src/tests/unit`, `component`, `scripts` and `e2e`, with sub
 - `services/files.ts` gives the address of a file in File Manager. PDF.js asks for 256 KB at a time and only for the parts it needs.
 - `composables/useDocument.ts` holds the document on screen. A new one takes its place only once it can be read, and an answer to a request replaced by another is dropped.
 - `composables/usePdfViewer.ts` drives the `PDFViewer` of PDF.js, which draws only the pages in view, with zoom, search and links.
-- `composables/usePrint.ts` draws the chosen pages as pictures at 150 dots per inch beside the application, and `styles/_print.scss` shows only them to the printer.
+- `composables/usePrint.ts` draws the chosen pages as JPEG pictures at 150 dots per inch beside the application, and `styles/_print.scss` shows only them to the printer.
 - `composables/useRecent.ts` keeps the recent documents in a document of the backend.
 
 ## PDF.js
@@ -28,6 +28,8 @@ The application uses the compatible build of `pdfjs-dist` (`legacy/`), since tab
 ## Backend
 
 The backend serves the interface and `/health`, and `documents.rs` keeps the recent documents. It has no access to the disks.
+
+The interface is sent with a content policy, `CONTENT_POLICY` in `main.rs`, so that a script slipped in by a document is not run and nothing is loaded from another site. A new source of scripts, pictures or data has to be added there. The policy is not applied by the development server, so a change of this kind is tried with the backend.
 
 ## Dependencies and shared library
 
