@@ -7,6 +7,18 @@ const POINTS = 72;
 /** Quality of the pictures. On a scan, the lossless ones weigh seven times as much. */
 const QUALITY = 0.92;
 
+/**
+ * Waits for a picture without decoding it. The browser decodes the pages one by one as it prints
+ * them, while a decoded page takes about 9 MB until the end.
+ */
+function loaded(picture: HTMLImageElement, address: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    picture.onload = () => resolve();
+    picture.onerror = () => reject(new Error('The page could not be read'));
+    picture.src = address;
+  });
+}
+
 /** Prints some pages as pictures, since no browser prints a document shown by a page. */
 export function usePrint(pdf: Pdf) {
   /** Pages ready so far, `null` when nothing is being printed. */
@@ -48,8 +60,7 @@ export function usePrint(pdf: Pdf) {
     const address = URL.createObjectURL(blob);
     addresses.push(address);
     const picture = new Image();
-    picture.src = address;
-    await picture.decode();
+    await loaded(picture, address);
     return picture;
   }
 

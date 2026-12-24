@@ -11,6 +11,8 @@ const print = vi.fn();
 const revoke = vi.fn();
 let blob: Blob | null;
 let format: string | undefined;
+/** What happens to a picture once it has an address. */
+let outcome: 'load' | 'error';
 let wrapper: VueWrapper;
 
 beforeEach(() => {
@@ -20,13 +22,21 @@ beforeEach(() => {
   window.print = print;
   URL.createObjectURL = () => 'blob:page';
   URL.revokeObjectURL = revoke;
-  HTMLImageElement.prototype.decode = async () => {};
+  outcome = 'load';
+  vi.spyOn(HTMLImageElement.prototype, 'src', 'set').mockImplementation(function (
+    this: HTMLImageElement,
+  ) {
+    this.dispatchEvent(new Event(outcome));
+  });
   HTMLCanvasElement.prototype.toBlob = (done, type) => {
     format = type;
     done(blob);
   };
 });
-afterEach(() => wrapper.unmount());
+afterEach(() => {
+  wrapper.unmount();
+  vi.restoreAllMocks();
+});
 
 function start(pdf: Pdf) {
   let found!: ReturnType<typeof usePrint>;
@@ -70,8 +80,9 @@ it('prints nothing when it is stopped', async () => {
   expect(print).not.toHaveBeenCalled();
 });
 
-it('tells when a page cannot be drawn', async () => {
-  blob = null;
+it.each(['drawn', 'read'])('tells when a page cannot be %s', async (step) => {
+  blob = step === 'drawn' ? null : blob;
+  outcome = 'error';
   const { failed, print: printPages } = start(fakePdf());
   expect(await printPages(1, 1)).toBe(false);
   expect(failed.value).toBe(true);
