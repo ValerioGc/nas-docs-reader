@@ -149,7 +149,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut));
         <div
           ref="container"
           class="reader_scroll nas_selectable"
-          tabindex="0"
           role="document"
           :aria-label="t.pagesOfDocument"
           data-testid="pages"

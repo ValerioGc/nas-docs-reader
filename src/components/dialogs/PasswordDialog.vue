@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { ref } from 'vue';
+import { onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from '@/i18n';
 
 import CommonModal from '@/components/common/CommonModal.vue';
@@ -11,11 +11,14 @@ const emit = defineEmits<{ unlock: [password: string]; cancel: [] }>();
 
 const { t } = useI18n();
 const password = ref('');
+const field = useTemplateRef<HTMLInputElement>('field');
 function unlock() {
   if (password.value) {
     emit('unlock', password.value);
   }
 }
+
+onMounted(() => field.value?.focus());
 
 </script>
 
@@ -25,10 +28,10 @@ function unlock() {
       <label>
         {{ t.password.label }}
         <input
+          ref="field"
           v-model="password"
           type="password"
           autocomplete="off"
-          autofocus
           data-testid="password"
         />
       </label>

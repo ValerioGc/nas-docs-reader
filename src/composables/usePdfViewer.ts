@@ -48,6 +48,7 @@ export function usePdfViewer(pdf: Pdf, container: Ref<HTMLDivElement | null>) {
   let viewer: PDFViewer | null = null;
   let links: PDFLinkService | null = null;
   let bus: EventBus | null = null;
+  let touches: TouchManager | null = null;
   let searched = '';
 
   function setZoom(value: string) {
@@ -158,7 +159,7 @@ export function usePdfViewer(pdf: Pdf, container: Ref<HTMLDivElement | null>) {
       },
       { passive: false, signal },
     );
-    new TouchManager({
+    touches = new TouchManager({
       container: element,
       signal,
       onPinching: (origin: number[], before: number, now: number, x: number, y: number) =>
@@ -183,6 +184,8 @@ export function usePdfViewer(pdf: Pdf, container: Ref<HTMLDivElement | null>) {
     if (!element) {
       return;
     }
+    // The keys scroll the pages only when these can have the focus.
+    element.tabIndex = 0;
     bus = new EventBus();
     listen(bus);
     links = new PDFLinkService({
@@ -211,6 +214,7 @@ export function usePdfViewer(pdf: Pdf, container: Ref<HTMLDivElement | null>) {
 
   onBeforeUnmount(() => {
     resizing.disconnect();
+    touches?.destroy();
     ending.abort();
     // PDF.js accepts no document to let go of the present one, unlike its types.
     (viewer?.setDocument as ((none: null) => void) | undefined)?.call(viewer, null);

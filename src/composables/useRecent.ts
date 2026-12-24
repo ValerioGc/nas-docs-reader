@@ -8,7 +8,7 @@ export function parseRecent(saved: unknown): RecentDocument[] {
   return (Array.isArray(saved) ? (saved as Partial<RecentDocument>[]) : [])
     .filter(
       (item): item is RecentDocument =>
-        isPdfPath(item?.path) && Number.isFinite(new Date(item.openedAt ?? NaN).getTime()),
+        isPdfPath(item?.path) && Number.isFinite(new Date(item.openedAt ?? Number.NaN).getTime()),
     )
     .map(({ path, openedAt }) => ({ path, openedAt }))
     .slice(0, MAX_RECENT);

@@ -86,6 +86,7 @@ it('asks for the password of a protected document', async () => {
   tasks[0]?.ask(1);
   await flushPromises();
   expect(exists('password_error')).toBe(false);
+  expect(document.activeElement).toBe(byId('password'));
   expect((byId('unlock') as HTMLButtonElement).disabled).toBe(true);
   await submit('unlock');
   await type('password', 'secret');

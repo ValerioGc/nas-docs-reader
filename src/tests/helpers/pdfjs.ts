@@ -34,6 +34,8 @@ export class TouchManager {
   constructor(options: TouchOptions) {
     touches.push(options);
   }
+
+  destroy() {}
 }
 
 export interface Task {

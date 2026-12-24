@@ -25,7 +25,7 @@ onBeforeUnmount(() => drawing.abort());
 
 <template>
   <span class="page_thumbnail">
-    <canvas ref="canvas" aria-hidden="true"></canvas>
+    <canvas ref="canvas"></canvas>
   </span>
 </template>
 
