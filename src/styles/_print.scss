@@ -1,0 +1,38 @@
+// The pages to print are pictures beside the application, which only the printer sees.
+
+.print_sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    width: auto;
+    height: 100%;
+    margin: 0;
+    overflow: visible;
+    background: white;
+  }
+
+  body:has(> .print_sheet) > :not(.print_sheet) {
+    display: none;
+  }
+
+  .print_sheet {
+    display: block;
+    height: 100%;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      break-after: page;
+      break-inside: avoid;
+    }
+
+    img:last-child {
+      break-after: auto;
+    }
+  }
+}
