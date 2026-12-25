@@ -19,8 +19,8 @@ use std::{
 };
 use tokio::net::UnixListener;
 
-/// What the page may load and run. A script slipped in by a document is not run, and nothing is
-/// loaded from another site. The decoders of PDF.js are WebAssembly.
+/// Nothing is loaded from another site, and a script slipped in by a document is not run. The
+/// decoders of PDF.js are WebAssembly.
 const CONTENT_POLICY: &str = "default-src 'self'; \
     script-src 'self' 'wasm-unsafe-eval'; \
     style-src 'self' 'unsafe-inline'; \
@@ -35,8 +35,7 @@ async fn health() -> impl IntoResponse {
     Json(json!({"status":"ok","version":env!("CARGO_PKG_VERSION")}))
 }
 
-/// Uses `NAS_UI_DIR` when set, then the packaged `dist` beside the binary, then the repository
-/// build.
+/// `NAS_UI_DIR`, then the packaged `dist` beside the binary, then the repository build.
 fn ui_dir_for(
     configured: Option<PathBuf>,
     executable: Result<PathBuf, String>,

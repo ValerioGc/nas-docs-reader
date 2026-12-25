@@ -7,7 +7,6 @@ export interface RecentDocument {
   openedAt: number;
 }
 
-/** Entry of the table of contents. */
 export interface OutlineEntry {
   title: string;
   /** Destination inside the document, as PDF.js resolves it. */
@@ -23,7 +22,6 @@ export type Permission = 'print' | 'modify' | 'copy' | 'annotate' | 'forms';
 
 export interface DocumentDetails {
   pages: number;
-  /** Size of the first page, in points. */
   width: number;
   height: number;
   /** Size of the file, `null` when the server did not tell it. */

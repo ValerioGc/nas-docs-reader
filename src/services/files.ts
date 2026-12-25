@@ -8,7 +8,6 @@ export function fileUrl(path: string): string {
   return `${DOWNLOADS}?${new URLSearchParams({ path: path.replace(/^\/+/, '') })}`;
 }
 
-/** Saves a file of the NAS on the device. */
 export function downloadFile(path: string) {
   const link = document.createElement('a');
   link.href = fileUrl(path);

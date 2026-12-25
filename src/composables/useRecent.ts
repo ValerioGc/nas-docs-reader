@@ -16,7 +16,6 @@ export function parseRecent(saved: unknown): RecentDocument[] {
 
 const stored = storedDocument('recent', { parse: parseRecent });
 
-/** Documents opened last, kept by the backend and shared by every device. */
 export function useRecent() {
   const loaded = stored.load();
 

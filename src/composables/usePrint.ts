@@ -8,8 +8,8 @@ const POINTS = 72;
 const QUALITY = 0.92;
 
 /**
- * Waits for a picture without decoding it. The browser decodes the pages one by one as it prints
- * them, while a decoded page takes about 9 MB until the end.
+ * Not decoded here. The browser decodes the pages one by one as it prints them, while a decoded
+ * page takes about 9 MB until the end.
  */
 function loaded(picture: HTMLImageElement, address: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -75,8 +75,8 @@ export function usePrint(pdf: Pdf) {
   }
 
   /**
-   * Tells whether the print dialog of the browser was opened. The pages stay until `stop`, because
-   * a phone still reads them after this call.
+   * Whether the print dialog was opened. The pages stay until `stop`, because a phone still reads
+   * them after this call.
    */
   async function print(first: number, last: number): Promise<boolean> {
     stop();

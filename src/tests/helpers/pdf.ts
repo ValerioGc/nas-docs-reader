@@ -12,7 +12,6 @@ interface Parts {
   permissions?: Set<number> | null;
 }
 
-/** Stands in for a document read by PDF.js. */
 export function fakePdf(parts: Parts = {}) {
   const drawn: number[] = [];
   const cancel = vi.fn();

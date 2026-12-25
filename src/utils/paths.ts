@@ -1,12 +1,10 @@
 /** Longest path another application can ask to open. */
 const MAX_LENGTH = 2048;
 
-/** Last segment of a logical path. */
 export function nameOf(path: string): string {
   return path.slice(path.lastIndexOf('/') + 1);
 }
 
-/** Logical path of the folder that holds a file. */
 export function folderOf(path: string): string {
   return path.slice(0, path.lastIndexOf('/')) || '/';
 }

@@ -10,7 +10,6 @@ use std::{
 };
 use tower::ServiceExt;
 
-/// Temporary folder, removed at the end of the test.
 struct Scratch(PathBuf);
 
 impl Scratch {
