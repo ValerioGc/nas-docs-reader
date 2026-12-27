@@ -2,6 +2,12 @@
 
 All notable changes to nas-docs-reader are documented in this file.
 
+## [0.9.1]
+
+### Changed
+
+- Update @valeriogc/nas-base-app to version 0.9.7.
+
 ## [0.9.0]
 
 - Initial release of nas-docs-reader.
