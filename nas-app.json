@@ -5,7 +5,7 @@
     "name": "Documents",
     "version": "0.9.1",
     "icon": "icon.svg",
-    "category": "storage",
+    "category": "media",
     "system": false
   },
   "run": {

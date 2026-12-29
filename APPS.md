@@ -7,7 +7,7 @@ only what is specific to nas-docs-reader, which builds and releases on its own.
 
 ## Identity
 
-- id `nas-docs-reader`, category `storage`
+- id `nas-docs-reader`, category `media`
 - no permission on the disks and no capability
 
 ## Specific to this application
